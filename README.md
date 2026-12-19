@@ -54,7 +54,6 @@ Some modifications may be difficult to reverse manually.
 
 - Read **ALL** `.md` documentation files.
 - Understand what each script does.
-- Do not skip steps: some scripts may depend on modifications performed by others.
 - Do not assume that the scripts are compatible with your system.
 - Make sure you understand the potential consequences before proceeding.
 
