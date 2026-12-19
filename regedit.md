@@ -6,6 +6,8 @@ This project modifies several Windows Registry entries as part of its optimizati
 
 Due to the number of modifications and the lack of a complete inventory, I have not included an exhaustive list of every modified registry key and value.
 
+This document describes the registry changes made by winupdate.ps1
+
 This document describes the main registry modifications I have identified.
 
 ## 1. Windows Update modifications
