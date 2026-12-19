@@ -1,2 +1,74 @@
-# risky-experimental-windows-optimization-script
-very risky windows optimization read the .md files for more information
+# Risky Experimental Windows Optimization Script
+
+> **⚠️ EXPERIMENTAL SOFTWARE AND AGGRESSIVE MODIFICATIONS**
+>
+> **DO NOT RUN THESE SCRIPTS IF YOU DO NOT UNDERSTAND WHAT THEY DO.**
+>
+> **READ ALL DOCUMENTATION (`.md` FILES) BEFORE EXECUTING ANYTHING.**
+
+## About
+
+This repository contains a collection of experimental and aggressive Windows optimization scripts.
+
+The scripts modify several aspects of Windows, including system services, registry entries, scheduled tasks, Microsoft Edge components and general system settings.
+
+These modifications are intended to reduce background activity and resource consumption. However, they may also affect normal Windows functionality.
+
+This is **not a general-purpose optimization tool**.
+
+## Tested configuration
+
+The scripts have only been tested on the following hardware and software configuration:
+
+| Component             | Tested configuration        |
+| --------------------- | --------------------------- |
+| Laptop                | Dell Inspiron 14 3442       |
+| CPU                   | Intel Core i3-4005U         |
+| RAM                   | 4 GB Samsung DDR3L          |
+| GPU                   | Intel HD Graphics 4400      |
+| Storage               | ADATA SU650 240 GB SATA SSD |
+| BIOS                  | Dell BIOS A09               |
+| Operating system      | Windows 10 Home 22H2        |
+| OS build              | 19045.6466                  |
+| Intel graphics driver | 20.19.15.5171               |
+
+**Compatibility with other hardware, Windows editions, builds or configurations has not been established.**
+
+Testing on one machine does not guarantee that the scripts will behave identically on another.
+
+## Risks and warnings
+
+These scripts may cause, among other things:
+
+- Windows features or applications to stop working.
+- Microsoft Store-related functionality to malfunction.
+- Windows Update functionality to become unavailable or unreliable.
+- Microsoft Defender or other security-related functionality to be affected.
+- Services to become unavailable or behave unexpectedly.
+- System instability, application errors or unexpected behavior.
+- Difficulties reverting certain modifications.
+
+Some modifications may be difficult to reverse manually.
+
+## Before running
+
+- Read **ALL** `.md` documentation files.
+- Understand what each script does.
+- Follow the documented execution order.
+- Do not skip steps: some scripts may depend on modifications performed by others.
+- Do not assume that the scripts are compatible with your system.
+- Make sure you understand the potential consequences before proceeding.
+
+## Disclaimer
+
+This project is provided **AS IS**, without any warranty or guarantee of functionality.
+
+The author is not responsible for problems resulting from the use, modification or execution of these scripts.
+
+By using this project, you acknowledge that it is experimental software and that you are responsible for understanding the modifications before applying them.
+
+## Author
+
+**Made by 7-9ek0**
+
+Experimental project. Use at your own risk.
