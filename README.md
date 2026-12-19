@@ -69,6 +69,6 @@ By using this project, you acknowledge that it is experimental software and that
 
 ## Author
 
-**Made by 7-9ek0**
+**Made by zoltrac123**
 
 Experimental project. Use at your own risk.
