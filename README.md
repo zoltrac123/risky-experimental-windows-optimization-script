@@ -16,6 +16,21 @@ These modifications are intended to reduce background activity and resource cons
 
 This is **not a general-purpose optimization tool**.
 
+## Documentation
+
+Read every one of these files before running any script:
+
+- [RISKS.md](RISKS.md)
+- [compatibility.md](compatibility.md)
+- [known-issues.md](known-issues.md)
+- [execution-order.md](execution-order.md)
+- [services.md](services.md)
+- [regedit.md](regedit.md)
+- [winupdate.md](winupdate.md)
+- [general-info.md](general-info.md)
+
+Each script has its own documentation file that explains exactly what it does.
+
 ## Tested configuration
 
 The scripts have only been tested on the following hardware and software configuration:
@@ -43,6 +58,7 @@ These scripts may cause, among other things:
 - Windows features or applications to stop working.
 - Microsoft Store-related functionality to malfunction.
 - Windows Update functionality to become unavailable or unreliable.
+- The computer to stop receiving Windows security updates.
 - Microsoft Defender or other security-related functionality to be affected.
 - Services to become unavailable or behave unexpectedly.
 - System instability, application errors or unexpected behavior.
@@ -50,9 +66,18 @@ These scripts may cause, among other things:
 
 Some modifications may be difficult to reverse manually.
 
+See [RISKS.md](RISKS.md) for more information.
+
+## How to run
+
+1. Read **ALL** the documentation files listed above.
+2. Download `scripts.zip` and extract it.
+3. Follow the instructions in [execution-order.md](execution-order.md).
+
+All scripts must be run in **Windows PowerShell as Administrator**.
+
 ## Before running
 
-- Read **ALL** `.md` documentation files.
 - Understand what each script does.
 - Do not assume that the scripts are compatible with your system.
 - Make sure you understand the potential consequences before proceeding.
