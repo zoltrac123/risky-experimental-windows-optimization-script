@@ -26,13 +26,18 @@ The project targets the following Windows Update-related services:
 | `wuauserv` | Windows Update |
 | `UsoSvc` | Update Orchestrator Service |
 | `DoSvc` | Delivery Optimization |
-| `WaaSMedicSvc` | Windows Update Medic Service |
 
 These services are subject to restrictions as part of the project's Windows Update modifications.
 
 The intended configuration is to keep these services disabled.
 
-**Important:** `WaaSMedicSvc` is part of the project's restrictions, but it is not explicitly included in the 90-minute scheduled task.
+### 2.1. WaaSMedicSvc is not modified
+
+`WaaSMedicSvc` (Windows Update Medic Service) is **intentionally not modified** by this project. It is a protected service, and modifying it would be problematic. It is not included in the 90-minute scheduled task or in any other restriction applied by the project.
+
+Its startup type is listed as Manual in [services.md](services.md).
+
+Because this service is left untouched, it may re-enable Windows Update-related services or settings. If that happens, they may remain active until the next execution of the 90-minute scheduled task (see section 5), which disables the services it targets again.
 
 ## 3. Telemetry services
 
@@ -126,8 +131,9 @@ These tasks are targeted to reduce telemetry-related background activity.
 
 After applying the project's modifications, the intended behavior includes:
 
-- Windows Update services remaining disabled.
-- Delivery Optimization remaining disabled.
+- `wuauserv` and `UsoSvc` remaining disabled.
+- Delivery Optimization (`DoSvc`) remaining disabled.
+- `WaaSMedicSvc` left unmodified (see section 2.1).
 - Windows Update pause settings configured until 2040.
 - Telemetry-related services remaining disabled.
 - The specified telemetry scheduled tasks remaining disabled.
@@ -135,6 +141,8 @@ After applying the project's modifications, the intended behavior includes:
 - Selected service and telemetry restrictions being reapplied every 90 minutes.
 
 The scheduled task is intended to maintain these settings through periodic execution.
+
+Between executions of the task, some restrictions may be temporarily reverted (see section 7).
 
 ## 7. Potential consequences
 
@@ -149,6 +157,7 @@ Potential consequences include:
 - Some Windows maintenance or servicing operations failing.
 - Windows components depending on affected services malfunctioning.
 - Telemetry-related functionality becoming unavailable or behaving differently.
+- Windows Update-related services being re-enabled between executions of the scheduled task (for example, by `WaaSMedicSvc`, which is not modified by the project), until the task runs again.
 
 Other Windows components and applications may also be affected by these changes.
 
@@ -163,6 +172,8 @@ Reverting these modifications may require manually restoring:
 - Disabled scheduled tasks.
 - Other modifications applied by the project's scripts.
 
+`WaaSMedicSvc` is not modified by the project, so it does not need to be restored.
+
 The 90-minute scheduled task may reapply its modifications after they have been manually changed.
 
 Disabling or removing the scheduled task may therefore be necessary before attempting to restore the original configuration.
@@ -172,10 +183,10 @@ Not every modification is necessarily documented in this file.
 ## 9. Important notes
 
 - The 90-minute scheduled task only reapplies the modifications configured within it.
-- `WaaSMedicSvc` is subject to separate project restrictions and is not explicitly included in that task.
+- `WaaSMedicSvc` is not modified by the project and is not included in that task.
 - The Windows Update pause registry modifications are separate from the scheduled task.
 - Actual behavior may depend on Windows configuration, permissions and successful task execution.
-- These modifications have only been tested on the hardware and software configuration documented in `COMPATIBILITY.md`.
+- These modifications have only been tested on the hardware and software configuration documented in [compatibility.md](compatibility.md).
 
 ## Final warning
 
